@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MTX Motor - E-Bike Hub Motor Kits | MtxMotor.org</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f5f5f5;
+      --text-primary: #1a1a1a;
+      --text-secondary: #666666;
+      --border: #e0e0e0;
+      --info: #2563eb;
+      --info-bg: #eff6ff;
+      --accent: #ff6b35;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-primary: #1a1a1a;
+        --bg-secondary: #2d2d2d;
+        --text-primary: #ffffff;
+        --text-secondary: #999999;
+        --border: #404040;
+        --info-bg: #1e3a8a;
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .brand-banner {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      color: white;
+      padding: 1.5rem 1rem;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .brand-banner-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .logo-placeholder {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--accent) 0%, #ff5722 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+      box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .brand-text h1 {
+      font-size: 36px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-text .domain {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem;
+      background: var(--bg-secondary);
+    }
+
+    header > div {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    nav {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-secondary);
+      padding: 0.75rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav div {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 2rem;
+      font-size: 13px;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      color: var(--text-secondary);
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    nav button.active {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    nav button:hover {
+      color: var(--text-primary);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .product-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: var(--text-secondary);
+    }
+
+    .product-icon {
+      font-size: 36px;
+      margin-bottom: 1rem;
+      text-align: center;
+      opacity: 0.7;
+    }
+
+    .product-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-name {
+      font-size: 16px;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .badge {
+      font-size: 12px;
+      background: var(--info-bg);
+      color: var(--info);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .rating {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .description {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 13px;
+    }
+
+    .spec-box {
+      background: var(--bg-secondary);
+      padding: 0.75rem;
+      border-radius: 8px;
+    }
+
+    .spec-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .spec-value {
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: 500;
+      margin: 0.5rem 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    button {
+      padding: 10px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: var(--bg-primary);
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 0.75rem;
+    }
+
+    .testimonials {
+      margin: 3rem 0;
+    }
+
+    .testimonials h2 {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial {
+      background: var(--bg-secondary);
+      padding: 1.25rem;
+      border-radius: 12px;
+      border-left: 3px solid var(--info);
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-text {
+      font-size: 13px;
+      margin-bottom: 0.75rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .testimonial-author {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .testimonial-product {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    .section {
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .section h3 {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .faq-item {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .faq-question {
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .faq-answer {
+      font-size: 13px;
+      margin-top: 0.75rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      display: none;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .cart-badge {
+      font-size: 12px;
+      background: var(--info-bg);
+      color: var(--info);
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      box-sizing: border-box;
+    }
+
+    .info-box {
+      background: var(--info-bg);
+      color: var(--info);
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin-top: 2rem;
+    }
+
+    .info-box p {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .info-box p:first-child {
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    table {
+      width: 100%;
+      font-size: 13px;
+      border-collapse: collapse;
+    }
+
+    table td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    table td:last-child {
+      text-align: right;
+    }
+
+    .guide-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .guide-card:hover {
+      border-color: var(--text-secondary);
+    }
+
+    .guide-card h3 {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .guide-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .guide-link {
+      margin-top: 0.75rem;
+      font-size: 12px;
+      color: var(--info);
+    }
+
+    .divider {
+      border-bottom: 1px solid var(--border);
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="brand-banner">
+    <div class="brand-banner-inner">
+      <div class="logo-placeholder">M</div>
+      <div class="brand-text">
+        <h1>MTX MOTOR</h1>
+        <div class="domain">MtxMotor.org</div>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div>
+      <p class="tagline">High-performance e-bike conversion kits sourced from verified suppliers</p>
+      <button onclick="app.renderCart()" class="cart-btn">Cart (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <nav>
+    <div>
+      <button class="nav-btn active" onclick="app.navigate('products')">Products</button>
+      <button class="nav-btn" onclick="app.navigate('faq')">FAQ</button>
+      <button class="nav-btn" onclick="app.navigate('guides')">Guides</button>
+      <button class="nav-btn" onclick="app.navigate('checker')">Compatibility</button>
+    </div>
+  </nav>
+
+  <main id="app-content"></main>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: '1500W Hub Motor Kit',
+        basePrice: 500,
+        power: '1500W',
+        topSpeed: '45 km/h',
+        range: '40-60 km',
+        description: 'Entry-level conversion for commuting. Lightweight, efficient motor perfect for flat terrain.',
+        specs: ['1500W brushless hub motor', '48/52/60/72V options', 'Aluminum wheel rim', 'Waterproof controller', 'LCD display', 'Throttle & pedal assist'],
+        features: ['Ideal for: commuting, flat terrain, lighter riders', 'Quiet operation with low maintenance', 'Compatible with 20-29" wheels', 'Weight: 3.2 kg motor only'],
+        warranty: '12 months manufacturer warranty on motor and controller',
+        reviews: 4.8,
+        reviewCount: 52,
+      },
+      {
+        id: 2,
+        name: '3000W Hub Motor Kit',
+        basePrice: 700,
+        power: '3000W',
+        topSpeed: '70 km/h',
+        range: '50-80 km',
+        description: 'Mid-range powerhouse. Most popular choice balancing power, efficiency, and cost.',
+        specs: ['3000W brushless hub motor', '48/52/60/72V options', 'Aluminum wheel rim', 'Advanced controller with regen', 'LCD display', 'Throttle & pedal assist'],
+        features: ['Ideal for: mixed terrain, hills, average riders', 'Regenerative braking capability', 'Compatible with 20-29" wheels', 'Weight: 4.8 kg motor only', 'Best seller — proven reliability'],
+        warranty: '12 months manufacturer warranty on motor and controller',
+        reviews: 4.9,
+        reviewCount: 189,
+      },
+      {
+        id: 3,
+        name: '5000W Hub Motor Kit',
+        basePrice: 800,
+        power: '5000W',
+        topSpeed: '100+ km/h',
+        range: '60-100 km',
+        description: 'High-performance monster. Maximum acceleration and hill-climbing power.',
+        specs: ['5000W brushless hub motor', '60/72V (recommended) options', 'Aluminum wheel rim', 'Heavy-duty controller', 'Digital display', 'Throttle & pedal assist'],
+        features: ['Ideal for: off-road, mountains, heavy loads', 'Extreme acceleration and torque', 'Compatible with 27.5-29" wheels', 'Weight: 6.2 kg motor only', 'Requires 60V+ system for best performance'],
+        warranty: '12 months manufacturer warranty on motor and controller',
+        reviews: 4.7,
+        reviewCount: 28,
+      },
+    ];
+
+    const voltages = ['48V', '52V', '60V', '72V'];
+    const priceAdds = { '48V': 0, '52V': 20, '60V': 40, '72V': 60 };
+
+    const testimonials = [
+      { name: 'James M., Sydney', text: 'Installed the 3000W kit on my 29" hardtail. Absolutely transformed my commute. Hits 65km/h easily.', rating: 5, product: '3000W' },
+      { name: 'Sarah L., Melbourne', text: 'Best purchase ever. Kit arrived intact, installation took 3 hours with the guide.', rating: 5, product: '3000W' },
+      { name: 'Marcus T., Brisbane', text: 'Went with the 5000W. This thing is insane. Not for beginners but incredible.', rating: 5, product: '5000W' },
+      { name: 'Emma C., Adelaide', text: 'The 1500W is perfect for my city bike. Quiet, efficient, great range.', rating: 4.8, product: '1500W' },
+    ];
+
+    const faqItems = [
+      { q: 'How long does installation take?', a: 'Typically 2-4 hours depending on your mechanical skill. We include step-by-step guides and videos.' },
+      { q: 'Will this work on my bike?', a: 'Our kits fit 20-29" wheels. You need a rear hub that accepts a thru axle. Check our compatibility tool.' },
+      { q: "What's the warranty?", a: '12 months on motor and controller. Email us within 30 days for any DOA units.' },
+      { q: 'How fast will I go?', a: '1500W = 45 km/h, 3000W = 70 km/h, 5000W = 100+ km/h. Check local laws for e-bike speed limits.' },
+      { q: 'What voltage should I choose?', a: '48V is cheapest. 60V gives better range. 72V maximizes power. For 5000W, go 60V minimum.' },
+      { q: 'How long is shipping?', a: '30-40 business days standard from China. Express available for +$270 (5-10 days).' },
+      { q: 'Can I return it?', a: 'Returns accepted within 30 days if unopened. Once installed, only manufacturer defects covered.' },
+      { q: 'Do you offer technical support?', a: 'Yes, email support Mon-Fri. Response time typically 24-48 hours.' },
+    ];
+
+    const guides = [
+      { title: 'Hub Motor Installation Guide', desc: 'Complete step-by-step walkthrough. Tools needed, wiring diagrams, common mistakes.' },
+      { title: 'Battery Selection & Compatibility', desc: 'How to choose the right battery for your motor. Voltage, capacity, charging tips.' },
+      { title: 'Maintenance & Troubleshooting', desc: 'Keep your motor running smoothly. Controller resets, motor sounds, speed diagnosis.' },
+      { title: 'Speed & Range Optimization', desc: 'Get the most out of your conversion. Tire pressure, weight, riding technique.' },
+    ];
+
+    const app = {
+      cart: [],
+      currentView: 'products',
+
+      navigate(view) {
+        this.currentView = view;
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        this.render();
+      },
+
+      render() {
+        const content = document.getElementById('app-content');
+        if (this.currentView === 'products') {
+          content.innerHTML = this.renderProducts();
+        } else if (this.currentView === 'faq') {
+          content.innerHTML = this.renderFAQ();
+        } else if (this.currentView === 'guides') {
+          content.innerHTML = this.renderGuides();
+        } else if (this.currentView === 'checker') {
+          content.innerHTML = this.renderChecker();
+        } else if (this.currentView === 'cart') {
+          content.innerHTML = this.renderCart();
+        } else if (this.currentView === 'product-detail') {
+          content.innerHTML = this.renderProductDetail();
+        }
+      },
+
+      renderProducts() {
+        return `
+          <h2 style="font-size: 18px; font-weight: 500; margin: 0 0 1.5rem;">Hub motor conversion kits</h2>
+          <div class="grid">
+            ${products.map(p => `
+              <div class="product-card" onclick="app.viewProduct(${p.id})">
+                <div class="product-icon" style="width: 100%; height: 200px; background: var(--bg-secondary); border-radius: 8px; overflow: hidden; margin-bottom: 1rem;">
+                  <img src="https://imgur.com/5ecMr2r.jpg" alt="${p.name}" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="product-header">
+                  <h3 class="product-name">${p.name}</h3>
+                  <span class="badge">${p.power}</span>
+                </div>
+                <div class="rating">⭐ ${p.reviews} (${p.reviewCount})</div>
+                <p class="description">${p.description}</p>
+                <div class="specs-grid">
+                  <div class="spec-box">
+                    <div class="spec-label">Top speed</div>
+                    <div class="spec-value">${p.topSpeed}</div>
+                  </div>
+                  <div class="spec-box">
+                    <div class="spec-label">Range</div>
+                    <div class="spec-value">${p.range}</div>
+                  </div>
+                </div>
+                <div class="price">From $${p.basePrice}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="testimonials">
+            <h2>Customer testimonials</h2>
+            ${testimonials.map(t => `
+              <div class="testimonial">
+                <div style="margin-bottom: 0.75rem;">
+                  ${Array(Math.floor(t.rating)).fill('⭐').join('')}
+                </div>
+                <p class="testimonial-text">"${t.text}"</p>
+                <p class="testimonial-author">${t.name}</p>
+                <p class="testimonial-product">${t.product}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      },
+
+      viewProduct(id) {
+        const product = products.find(p => p.id === id);
+        const content = document.getElementById('app-content');
+        content.innerHTML = `
+          <button onclick="app.currentView='products'; app.render()">← Back to products</button>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+            <div style="background: var(--bg-secondary); border-radius: 12px; padding: 2rem; display: flex; align-items: center; justify-content: center; min-height: 400px; overflow: hidden;">
+              <img src="https://imgur.com/5ecMr2r.jpg" alt="${product.name}" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div>
+              <div class="product-header">
+                <h1 style="font-size: 22px; font-weight: 500; margin: 0;">${product.name}</h1>
+                <span class="badge">${product.power}</span>
+              </div>
+              <p class="rating">⭐ ${product.reviews} (${product.reviewCount})</p>
+              <p style="font-size: 14px; line-height: 1.6; margin-bottom: 1.5rem; color: var(--text-secondary);">${product.description}</p>
+              
+              <div class="section" style="margin-bottom: 1.5rem;">
+                <label style="font-size: 13px; color: var(--text-secondary); display: block; margin-bottom: 0.75rem; text-transform: uppercase;">Select voltage</label>
+                <select id="voltage-select" onchange="this.parentElement.querySelector('#price-display').textContent = '$' + (${product.basePrice} + parseInt(this.value.match(/\\d+/)[0]) * (this.value==='48V'?0:this.value==='52V'?20:this.value==='60V'?40:60))">
+                  ${voltages.map(v => `<option value="${v}">${v}</option>`).join('')}
+                </select>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin: 1rem 0;">
+                  <span style="font-size: 13px; color: var(--text-secondary);">Price</span>
+                  <span style="font-size: 24px; font-weight: 500;" id="price-display">$${product.basePrice}</span>
+                </div>
+                <button class="btn-primary" onclick="app.addToCart(${product.id})">Add to cart</button>
+              </div>
+
+              <div>
+                <h3 style="font-size: 13px; font-weight: 500; margin: 0 0 0.75rem; text-transform: uppercase; color: var(--text-secondary);">Why choose this?</h3>
+                ${product.features.map(f => `<p style="font-size: 13px; margin: 0.5rem 0; color: var(--text-secondary); padding-left: 1.5rem; position: relative;"><span style="position: absolute; left: 0;">✓</span>${f}</p>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem;">
+            <div class="section">
+              <h3>What's included</h3>
+              <div style="margin-bottom: 1rem; border-radius: 8px; overflow: hidden; background: white;">
+                <img src="https://imgur.com/VNZuScd.jpg" alt="Controller and components diagram" style="width: 100%; height: auto; display: block;">
+              </div>
+              ${product.specs.map(s => `<p style="font-size: 13px; margin: 0.5rem 0; color: var(--text-secondary);">• ${s}</p>`).join('')}
+            </div>
+            <div class="section">
+              <h3>Warranty & support</h3>
+              <p style="font-size: 13px; margin: 0; line-height: 1.6; color: var(--text-secondary);">${product.warranty}</p>
+              <p style="font-size: 13px; margin: 1rem 0 0; color: var(--text-secondary);">Email support within 48 hours.</p>
+            </div>
+          </div>
+        `;
+      },
+
+      addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        const voltage = document.getElementById('voltage-select').value;
+        const price = product.basePrice + priceAdds[voltage];
+        this.cart.push({ name: product.name, voltage, price });
+        document.getElementById('cart-count').textContent = this.cart.length;
+        alert('Added to cart!');
+        this.currentView = 'products';
+        this.render();
+      },
+
+      renderCart() {
+        if (this.cart.length === 0) {
+          return '<p style="text-align: center; padding: 2rem;">Your cart is empty</p>';
+        }
+        const total = this.cart.reduce((sum, item) => sum + item.price, 0);
+        const shipping = 83.18;
+        return `
+          <h2>Your order</h2>
+          <div style="border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 1.5rem;">
+            ${this.cart.map((item, idx) => `
+              <div style="padding: 1rem 1.25rem; border-bottom: ${idx < this.cart.length - 1 ? '1px solid var(--border)' : 'none'}; display: flex; justify-content: space-between;">
+                <div><p style="margin: 0; font-size: 14px; font-weight: 500;">${item.name}</p><p style="margin: 0.25rem 0 0; font-size: 13px; color: var(--text-secondary);">${item.voltage}</p></div>
+                <p style="margin: 0; font-size: 14px; font-weight: 500;">$${item.price.toFixed(2)}</p>
+              </div>
+            `).join('')}
+          </div>
+          <div class="section">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;"><span style="color: var(--text-secondary);">Subtotal</span><span>$${total.toFixed(2)}</span></div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);"><span style="color: var(--text-secondary);">Shipping (standard, 30-40 days)</span><span>$${shipping.toFixed(2)}</span></div>
+            <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 500;"><span>Total</span><span>$${(total + shipping).toFixed(2)}</span></div>
+          </div>
+          <button class="btn-primary" onclick="alert('In production: integrate with Stripe')">Proceed to checkout</button>
+        `;
+      },
+
+      renderFAQ() {
+        return `
+          <h2 style="font-size: 18px; font-weight: 500; margin: 0 0 1.5rem;">Frequently asked questions</h2>
+          ${faqItems.map((item, idx) => `
+            <div class="faq-item" onclick="this.classList.toggle('open')">
+              <div class="faq-question">${item.q} <span style="float: right; color: var(--text-secondary);">+</span></div>
+              <div class="faq-answer">${item.a}</div>
+            </div>
+          `).join('')}
+          <div class="info-box">
+            <p>Still have questions?</p>
+            <p>Email us at support@mtxmotors.local and we'll get back to you within 24 hours.</p>
+          </div>
+        `;
+      },
+
+      renderGuides() {
+        return `
+          <h2 style="font-size: 18px; font-weight: 500; margin: 0 0 1.5rem;">Guides & resources</h2>
+          ${guides.map(g => `
+            <div class="guide-card" onclick="alert('Guide: ${g.title}')">
+              <h3>${g.title}</h3>
+              <p>${g.desc}</p>
+              <div class="guide-link">Read full guide →</div>
+            </div>
+          `).join('')}
+          <div class="info-box">
+            <p>Video tutorials available</p>
+            <p>Full installation walkthrough videos coming soon. Check back or email for access.</p>
+          </div>
+        `;
+      },
+
+      renderChecker() {
+        return `
+          <h2 style="font-size: 18px; font-weight: 500; margin: 0 0 1.5rem;">Bike compatibility checker</h2>
+          <div class="section">
+            <h3>Check your bike</h3>
+            <label style="font-size: 13px; display: block; margin-bottom: 0.5rem; font-weight: 500;">Wheel size</label>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-bottom: 1.5rem;">
+              ${['20"', '26"', '27.5"', '29"'].map(size => `<button onclick="this.style.background='var(--info)'; this.style.color='white'; Array.from(this.parentElement.children).forEach(b => { if(b!==this) { b.style.background='var(--bg-secondary)'; b.style.color='var(--text-primary)'; } })" style="padding: 10px; border: 1px solid var(--border); border-radius: 8px;">${size}</button>`).join('')}
+            </div>
+
+            <label style="font-size: 13px; display: block; margin-bottom: 0.5rem; font-weight: 500;">Axle type</label>
+            <select style="margin-bottom: 1.5rem;"><option>Thru axle (recommended)</option><option>Quick release</option></select>
+
+            <label style="font-size: 13px; display: block; margin-bottom: 0.5rem; font-weight: 500;">Bike type</label>
+            <select style="margin-bottom: 1.5rem;"><option>Mountain bike</option><option>Hybrid</option><option>Road bike</option></select>
+
+            <div style="background: var(--info-bg); padding: 1rem; border-radius: 8px; border: 1px solid var(--info);">
+              <p style="margin: 0; font-size: 13px; color: var(--info);"><strong>✓ Compatible!</strong></p>
+              <p style="margin: 0.5rem 0 0; font-size: 12px; color: var(--text-secondary);">Your bike should work with any of our kits.</p>
+            </div>
+          </div>
+          <div class="info-box">
+            <p>Not sure?</p>
+            <p>Email us your bike model and we'll confirm compatibility in under 2 hours.</p>
+          </div>
+        `;
+      }
+    };
+
+    app.render();
+  </script>
+</body>
+</html>
